@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Station Scanner - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-6 bg-gray-900 text-white">
+        <div class="w-full max-w-sm text-center">
+            <div class="mx-auto mb-6 h-20 w-20 flex items-center justify-center rounded-full bg-blue-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM9 9H5V5h4v4zm11 4h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1zm-1 6h-4v-4h4v4zM10 13H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1zm-1 6H5v-4h4v4zm11-10h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 6h-4V5h4v4z"></path></svg>
+            </div>
+            <h1 class="text-3xl font-bold mb-2">Station Scanner</h1>
+            <p class="text-gray-400 mb-8">Please log in to your station.</p>
+            
+            <div class="space-y-4">
+                <select id="station-select" class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg text-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">-- Select Station --</option>
+                    <option value="Cutting Team">Cutting Team</option>
+                    <option value="Sewing Team A">Sewing Team A</option>
+                    <option value="QC Team">QC Team</option>
+                    <option value="Packing Team">Packing Team</option>
+                </select>
+                <input id="password-input" type="password" placeholder="Password" class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg text-lg focus:outline-none focus:ring-2 focus:ring-blue-500" value="1234">
+            </div>
+            
+            <button id="login-btn" class="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-lg text-lg transition-transform duration-200 active:scale-95">
+                Log In
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-btn').addEventListener('click', () => {
+            const station = document.getElementById('station-select').value;
+            const password = document.getElementById('password-input').value;
+
+            if (!station || !password) {
+                alert('Please select a station and enter the password.');
+                return;
+            }
+            
+            // Save station to localStorage to use on the next page
+            localStorage.setItem('loggedInStation', station);
+            
+            // Redirect to home screen
+            window.location.href = 'mobile-home.html';
+        });
+    </script>
+</body>
+</html>
